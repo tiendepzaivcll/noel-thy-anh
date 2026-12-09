@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Giáng Sinh Pha Lê Hồng — Nguyễn Ngọc Thy Anh 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-100: #fff0f7;
+      --pink-200: #ffd4ea;
+      --pink-300: #ffa6d2;
+      --pink-400: #ff6eb4;
+      --pink-500: #ff3e96;
+      --rose-gold: #ffe0b5;
+      --glass-bg: rgba(58, 16, 48, 0.56);
+      --glass-border: rgba(255, 188, 224, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 18%, #4d1744 0%, #260b27 42%, #130517 78%, #09020d 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #fff5fa;
+      touch-action: none;
+    }
+
+    /* Soft Animated Pink Aurora Veil behind Canvas */
+    .aurora-bg {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(45% 35% at 24% 25%, rgba(255, 118, 188, 0.28), transparent 70%),
+        radial-gradient(50% 40% at 78% 30%, rgba(255, 178, 218, 0.22), transparent 70%),
+        radial-gradient(42% 38% at 50% 82%, rgba(255, 92, 168, 0.22), transparent 72%);
+      filter: blur(36px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) scale(1.06); }
+      100% { transform: translate3d(-1%, 3%, 0) scale(1.02); }
+    }
+
+    canvas#scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+    }
+
+    /* ---------------- INTRO PINK SNOWGLOBE GATE ---------------- */
+    #intro-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(255, 132, 196, 0.34), transparent 56%),
+        radial-gradient(circle at 20% 80%, rgba(255, 185, 224, 0.16), transparent 50%),
+        linear-gradient(170deg, rgba(46, 12, 42, 0.96) 0%, rgba(18, 5, 22, 0.99) 100%);
+      backdrop-filter: blur(16px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease, transform 0.9s ease;
+    }
+
+    #intro-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .gate-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffd8ec;
+      background: rgba(255, 152, 208, 0.14);
+      border: 1px solid rgba(255, 192, 226, 0.38);
+      padding: 6px 15px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      box-shadow: 0 0 22px rgba(255, 110, 185, 0.28);
+    }
+
+    .snowglobe-cover {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .globe-ring-outer {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 194, 228, 0.55);
+      animation: spinSlow 18s linear infinite;
+    }
+
+    .globe-ring-inner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      padding: 5px;
+      background: conic-gradient(from 0deg, #ff7ec2, #ffe5b4, #ffb6dc, #ff4f9e, #ff7ec2);
+      box-shadow:
+        0 0 42px rgba(255, 102, 178, 0.65),
+        0 0 85px rgba(255, 148, 206, 0.32),
+        inset 0 0 18px rgba(255, 255, 255, 0.6);
+      animation: pulseGlobe 2.6s ease-in-out infinite;
+    }
+
+    .globe-ring-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3.5px solid #2b0c27;
+      display: block;
+    }
+
+    .globe-bow {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 30px;
+      filter: drop-shadow(0 4px 12px rgba(255, 92, 168, 0.8));
+      animation: bowFloat 2.2s ease-in-out infinite;
+    }
+
+    .globe-sparkle {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff56a6, #ffa2cf);
+      border: 2.5px solid #fff5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      box-shadow: 0 4px 16px rgba(255, 76, 160, 0.72);
+    }
+
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes bowFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+      50% { transform: translateX(-50%) translateY(-4px) rotate(3deg); }
+    }
+    @keyframes pulseGlobe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .gate-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(36px, 9.2vw, 54px);
+      background: linear-gradient(90deg, #fff5fa 0%, #ffb2da 45%, #ffe6b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 18px rgba(255, 102, 178, 0.68));
+      margin-bottom: 6px;
+    }
+
+    .gate-desc {
+      font-size: 14px;
+      color: rgba(255, 224, 240, 0.86);
+      max-width: 310px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .gate-song {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffe2f0;
+      margin-bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 130, 195, 0.14);
+      border: 1px solid rgba(255, 195, 228, 0.34);
+      padding: 7px 16px;
+      border-radius: 999px;
+    }
+
+    .open-gift-cta {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 232, 245, 0.7);
+      background: linear-gradient(100deg, #ff4c9e 0%, #ff82c0 50%, #ff5da8 100%);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 30px rgba(255, 74, 158, 0.56),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease;
+    }
+
+    .open-gift-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.52), transparent);
+      transform: skewX(-22deg);
+      animation: sheen 2.6s infinite;
+    }
+
+    @keyframes sheen {
+      0% { left: -80%; }
+      55%, 100% { left: 145%; }
+    }
+
+    .open-gift-cta:active {
+      transform: scale(0.95);
+    }
+
+    .tiktok-gate-btn {
+      margin-top: 14px;
+      border: 1px solid rgba(255, 200, 232, 0.3);
+      background: rgba(255, 130, 195, 0.1);
+      color: rgba(255, 224, 240, 0.82);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .tiktok-gate-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 130, 195, 0.24);
+    }
+
+    /* Cinema Mode: cleanly hide interactive buttons for TikTok recording */
+    body.cinema-mode .controls,
+    body.cinema-mode .touch-hint {
+      opacity: 0;
+      max-height: 0;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateY(18px);
+    }
+
+    .controls,
+    .touch-hint {
+      transition: opacity 0.55s ease, transform 0.55s ease, max-height 0.55s ease;
+      max-height: 120px;
+    }
+
+    /* ---------------- HUD OVERLAY ---------------- */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 10px) + 8px) 12px calc(env(safe-area-inset-bottom, 12px) + 10px);
+    }
+
+    .top-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+    }
+
+    .top-wrap.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .merry-line {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffe2b3;
+      text-shadow: 0 0 14px rgba(255, 165, 210, 0.85);
+    }
+
+    .her-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(32px, 8.6vw, 48px);
+      line-height: 1.08;
+      background: linear-gradient(90deg, #fff5fa 0%, #ffa8d6 48%, #ffe7ba 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 16px rgba(255, 92, 168, 0.65));
+      text-align: center;
+    }
+
+    /* Pink Quartz Vinyl Music Pill */
+    .vinyl-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      padding: 5px 13px 5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(15, 2, 18, 0.45), inset 0 1px 1px rgba(255, 230, 245, 0.28);
+    }
+
+    .vinyl-disc {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #35132b 25%, #1d0818 28%, #471c3c 55%, #190714 100%);
+      padding: 4px;
+      box-shadow: 0 0 12px rgba(255, 118, 188, 0.65);
+      animation: spinSlow 5.2s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-disc img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .song-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .song-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff0f7;
+      line-height: 1.2;
+    }
+
+    .song-artist {
+      font-size: 10.5px;
+      color: #ffadd6;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+      margin-left: 3px;
+    }
+
+    .eq-bars span {
+      width: 2.6px;
+      height: 4px;
+      background: linear-gradient(to top, #ff56a6, #ffe3b8);
+      border-radius: 2px;
+    }
+
+    .vinyl-pill.playing .eq-bars span:nth-child(1) { animation: eqBounce 0.68s infinite ease-in-out; }
+    .vinyl-pill.playing .eq-bars span:nth-child(2) { animation: eqBounce 0.52s infinite ease-in-out 0.14s; }
+    .vinyl-pill.playing .eq-bars span:nth-child(3) { animation: eqBounce 0.78s infinite ease-in-out 0.28s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 13px; }
+    }
+
+    /* Sweet Floating Toast when popping a love bubble or wishing */
+    #love-toast {
+      position: fixed;
+      top: 138px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px) scale(0.92);
+      z-index: 25;
+      pointer-events: none;
+      background: linear-gradient(95deg, rgba(255, 86, 168, 0.9), rgba(255, 148, 200, 0.9));
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 248, 0.7);
+      box-shadow: 0 8px 28px rgba(255, 72, 158, 0.55);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    #love-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* Bottom Dock & Floating Lyrics */
+    .bottom-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s ease 0.45s, transform 1s ease 0.45s;
+    }
+
+    .bottom-wrap.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .lyric-whisper {
+      font-size: 13.2px;
+      font-weight: 600;
+      color: #fff2f9;
+      text-align: center;
+      text-shadow: 0 2px 14px rgba(255, 74, 158, 0.85), 0 0 6px rgba(20, 4, 24, 0.9);
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(52, 14, 44, 0.48);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 192, 226, 0.28);
+      max-width: 94vw;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .lyric-whisper.fade {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+
+    .controls {
+      pointer-events: auto;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 440px;
+    }
+
+    .pill-btn {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: #fff0f7;
+      padding: 8.5px 13px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 12.6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 5px 18px rgba(15, 2, 18, 0.42), inset 0 1px 1px rgba(255, 232, 246, 0.24);
+      transition: transform 0.16s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.93);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(95deg, rgba(255, 74, 158, 0.72), rgba(255, 134, 196, 0.65));
+      border-color: rgba(255, 235, 246, 0.92);
+      box-shadow: 0 0 22px rgba(255, 92, 168, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.45);
+    }
+
+    .pill-btn.magic-btn {
+      background: linear-gradient(95deg, rgba(255, 120, 188, 0.36), rgba(255, 206, 148, 0.32));
+      border-color: rgba(255, 224, 182, 0.68);
+    }
+
+    .touch-hint {
+      font-size: 11.3px;
+      color: rgba(255, 222, 239, 0.74);
+      text-align: center;
+    }
+
+    /* ---------------- PINK POLAROID LIGHTBOX ---------------- */
+    #photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(18, 4, 22, 0.8);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    #photo-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .polaroid-viewer {
+      position: relative;
+      max-width: 372px;
+      width: 100%;
+      background: linear-gradient(165deg, #fffafd 0%, #ffe6f2 62%, #ffd7eb 100%);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 24px;
+      padding: 14px 14px 18px;
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.72),
+        0 0 46px rgba(255, 108, 182, 0.52);
+      color: #4b1535;
+      text-align: center;
+      transform: scale(0.9) rotate(-1.5deg);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #photo-modal.open .polaroid-viewer {
+      transform: scale(1) rotate(0deg);
+    }
+
+    .polaroid-bow {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      filter: drop-shadow(0 4px 10px rgba(255, 86, 168, 0.55));
+    }
+
+    .polaroid-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 55vh;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #280c24;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.2), 0 4px 14px rgba(180, 40, 110, 0.16);
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-counter {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(54, 12, 44, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 200, 230, 0.45);
+      color: #fff2f8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 210, 235, 0.5);
+      background: rgba(54, 12, 44, 0.72);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: #c2236e;
+      margin-top: 12px;
+      line-height: 1.3;
+      min-height: 32px;
+    }
+
+    .polaroid-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 11px;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: 1px solid rgba(214, 52, 126, 0.28);
+      background: rgba(255, 108, 178, 0.15);
+      color: #b51f66;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8.5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .nav-btn.heart-like {
+      flex: 0 0 auto;
+      background: linear-gradient(135deg, #ff4b9d, #ff85c0);
+      color: #fff;
+      border-color: transparent;
+      padding: 8.5px 15px;
+      box-shadow: 0 4px 14px rgba(255, 75, 157, 0.42);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ---------------- LUXURY PINK LOVE LETTER MODAL ---------------- */
+    #letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(18, 4, 22, 0.8);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #letter-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-card {
+      position: relative;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 148, 206, 0.24), transparent 55%),
+        linear-gradient(162deg, rgba(68, 18, 56, 0.97), rgba(28, 8, 30, 0.99));
+      border: 1.5px solid rgba(255, 188, 224, 0.55);
+      border-radius: 28px;
+      padding: 22px 20px 22px;
+      box-shadow:
+        0 22px 62px rgba(0, 0, 0, 0.74),
+        0 0 45px rgba(255, 92, 170, 0.38),
+        inset 0 1px 2px rgba(255, 240, 248, 0.32);
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    #letter-modal.open .letter-card {
+      transform: scale(1);
+    }
+
+    /* 3-Photo Couple Polaroid Fan Collage */
+    .couple-fan {
+      position: relative;
+      height: 146px;
+      width: 260px;
+      margin: 4px auto 14px;
+    }
+
+    .fan-photo {
+      position: absolute;
+      top: 10px;
+      width: 106px;
+      height: 122px;
+      padding: 5px 5px 15px;
+      background: linear-gradient(180deg, #fffafd, #ffe8f3);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 128, 192, 0.32);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .fan-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .fan-photo.left {
+      left: 8px;
+      transform: rotate(-11deg) translateY(8px);
+      z-index: 1;
+    }
+
+    .fan-photo.center {
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 116px;
+      height: 132px;
+      top: 2px;
+      z-index: 3;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 110, 185, 0.55);
+    }
+
+    .fan-photo.right {
+      right: 8px;
+      transform: rotate(11deg) translateY(8px);
+      z-index: 2;
+    }
+
+    .letter-to {
+      font-family: 'Dancing Script', cursive;
+      font-size: 32px;
+      color: #ffaad6;
+      text-shadow: 0 0 14px rgba(255, 118, 188, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(255, 242, 249, 0.94);
+      margin-bottom: 14px;
+    }
+
+    .letter-body em {
+      color: #ffe3b0;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: #ffe2b3;
+      margin-bottom: 16px;
+    }
+
+    .close-letter {
+      background: linear-gradient(95deg, #ff4b9d, #ff85c0);
+      border: 1px solid rgba(255, 232, 245, 0.55);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(255, 75, 157, 0.52);
+      transition: transform 0.16s ease;
+    }
+
+    .close-letter:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg"></div>
+
+  <!-- Background Track: Chẳng Giống Giáng Sinh - Lu -->
+  <audio id="bgm" src="assets/bgm.mp3" loop preload="auto"></audio>
+
+  <!-- Intro Pink Snowglobe Gift Screen -->
+  <div id="intro-gate">
+    <div class="snowglobe-cover" id="cover-trigger">
+      <div class="globe-ring-outer"></div>
+      <div class="globe-ring-inner">
+        <img src="assets/photos/p01.jpg" alt="Nguyễn Ngọc Thy Anh" />
+      </div>
+      <div class="globe-bow">🎀</div>
+      <div class="globe-sparkle">💖</div>
+    </div>
+
+    <div class="gate-name">Nguyễn Ngọc Thy Anh</div>
+    <div class="gate-song">🎵 Chẳng Giống Giáng Sinh — Lu</div>
+    <button class="open-gift-cta" id="open-btn">Mở Quà Của Em Nè 🎀✨</button>
+  </div>
+
+  <!-- 3D Pink Crystal Wonderland Canvas -->
+  <canvas id="scene"></canvas>
+
+  <!-- Floating Cute Toast -->
+  <div id="love-toast">✨ Điều ước màu hồng đã bay lên bầu trời ✨</div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="top-wrap" id="top-wrap">
+      <div class="merry-line">✦ Pink Crystal Christmas ✦</div>
+      <div class="her-name">Nguyễn Ngọc Thy Anh</div>
+
+      <div class="vinyl-pill playing" id="vinyl-btn" title="Bật / Tắt nhạc">
+        <div class="vinyl-disc playing" id="vinyl-disc">
+          <img src="assets/photos/p20.jpg" alt="Vinyl" />
+        </div>
+        <div class="song-meta">
+          <span class="song-title">Chẳng Giống Giáng Sinh</span>
+          <span class="song-artist">Lu • Gửi công chúa màu hồng 🎀</span>
+        </div>
+        <div class="eq-bars">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-wrap" id="bottom-wrap">
+      <div class="lyric-whisper" id="lyric-box">♪ Vào đêm Giáng Sinh... vương vấn nơi mưa hôn thật mềm 🌸</div>
+
+      <div class="controls">
+        <button class="pill-btn active" data-mode="tree">🎀 Cây Thông Hồng</button>
+        <button class="pill-btn" data-mode="heart">💖 Trái Tim</button>
+        <button class="pill-btn" data-mode="ring">📸 Album 22 Ảnh</button>
+        <button class="pill-btn magic-btn" id="wish-btn">🌠 Pháo Tim</button>
+        <button class="pill-btn" id="letter-btn">💌 Thư Tay</button>
+        <button class="pill-btn" id="cinema-btn">🎬 Tự Diễn</button>
+      </div>
+      <div class="touch-hint">Vuốt tạo vệt sao hồng • Chạm vào từng tấm ảnh hoặc bong bóng tim ✨</div>
+    </div>
+  </div>
+
+  <!-- Pink Polaroid Lightbox -->
+  <div id="photo-modal">
+    <div class="polaroid-viewer" id="polaroid-card">
+      <div class="polaroid-bow">🎀</div>
+      <div class="polaroid-img-wrap">
+        <img id="modal-img" src="assets/photos/p01.jpg" alt="Kỷ niệm" />
+        <div class="photo-counter" id="modal-counter">1 / 22</div>
+        <button class="close-x" id="close-photo">✕</button>
+      </div>
+      <div class="polaroid-caption" id="modal-caption">Công chúa Giáng Sinh màu hồng của anh 🎀</div>
+      <div class="polaroid-nav">
+        <button class="nav-btn" id="prev-photo">❮ Trước</button>
+        <button class="nav-btn heart-like" id="like-photo">💖 Thả Tim</button>
+        <button class="nav-btn" id="next-photo">Tiếp ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Pink Love Letter Modal -->
+  <div id="letter-modal">
+    <div class="letter-card">
+      <div class="couple-fan">
+        <div class="fan-photo left" data-open-idx="15">
+          <img src="assets/photos/p16.jpg" alt="Tụi mình 1" />
+        </div>
+        <div class="fan-photo center" data-open-idx="12">
+          <img src="assets/photos/p13.jpg" alt="Tụi mình 2" />
+        </div>
+        <div class="fan-photo right" data-open-idx="19">
+          <img src="assets/photos/p20.jpg" alt="Tụi mình 3" />
+        </div>
+      </div>
+
+      <div class="letter-to">Gửi Thy Anh yêu dấu,</div>
+      <div class="letter-body">
+        Người ta hay hát <em>"Nếu thiếu anh cạnh bên, Giáng Sinh chẳng giống Giáng Sinh..."</em><br><br>
+        Còn với anh, từ ngày có em, mùa đông nào cũng trở nên dịu dàng và ấm áp hơn bao giờ hết. Cảm ơn em vì đã đến, mang theo nụ cười xinh đẹp nhất làm sáng bừng cả thế giới màu hồng của anh.<br><br>
+        Chúc công chúa nhỏ của anh một mùa Giáng Sinh ngập tràn niềm vui, luôn rạng rỡ, nhí nhảnh và nắm tay anh đi qua thật nhiều mùa đông nữa nha!
+      </div>
+      <div class="letter-sign">Thương em rất nhiều 🎀❤️</div>
+      <button class="close-letter" id="close-letter">Ôm anh một cái nè 🤍</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d');
+      const bgm = document.getElementById('bgm');
+
+      let W = 0, H = 0, DPR = 1;
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // --- All 22 Updated Photos & Tailored Sweet Captions ---
+      const PHOTO_LIST = [
+        { src: 'assets/photos/p01.jpg', caption: 'Em bé ôm gấu trước ngôi nhà kẹo hồng 🧸🍬' },
+        { src: 'assets/photos/p02.jpg', caption: 'Góc nghiêng xinh làm tim anh lỗi nhịp luôn ✨' },
+        { src: 'assets/photos/p03.jpg', caption: 'Dịu dàng như một bản nhạc đêm Giáng Sinh 🎶' },
+        { src: 'assets/photos/p04.jpg', caption: 'Giữa rừng gấu đỏ, cưng nhất vẫn là Thy Anh 🧸🌹' },
+        { src: 'assets/photos/p05.jpg', caption: 'Món quà Noel tuyệt vời nhất của anh 🎁💖' },
+        { src: 'assets/photos/p06.jpg', caption: 'Ngồi trước bể cá mà tỏa sáng hơn cả đèn Noel ✨' },
+        { src: 'assets/photos/p07.jpg', caption: 'Nụ cười ngọt ngào làm tan hết gió đông ❄️💗' },
+        { src: 'assets/photos/p08.jpg', caption: 'Công chúa mùa đông của riêng anh 👑🌸' },
+        { src: 'assets/photos/p09.jpg', caption: 'Khung cửa sổ tuyết trắng & nàng thơ của anh ☃️🎀' },
+        { src: 'assets/photos/p10.jpg', caption: 'Có em cạnh bên, Giáng Sinh mới đúng là Giáng Sinh ❤️' },
+        { src: 'assets/photos/p11.jpg', caption: 'Theo bước em đi qua bao mùa thông lấp lánh 🌲✨' },
+        { src: 'assets/photos/p12.jpg', caption: 'Mỗi khoảnh khắc của em đều muốn cất vào tim 💌' },
+        { src: 'assets/photos/p13.jpg', caption: '4 khung hình siêu cưng của tụi mình 🤍🎀' },
+        { src: 'assets/photos/p14.jpg', caption: 'Áo hồng ôm gối iPhone — dễ thương cấp vũ trụ 😂🌸' },
+        { src: 'assets/photos/p15.jpg', caption: 'Chu mỏ áo hồng lầy lội nhưng anh mê tít 😘🎀' },
+        { src: 'assets/photos/p16.jpg', caption: 'Tấm hình đôi ngọt xỉu — chỉ muốn ngắm mãi thôi 💖' },
+        { src: 'assets/photos/p17.jpg', caption: 'Nhăn mũi làm nũng mà vẫn đáng yêu muốn xỉu 🥺💗' },
+        { src: 'assets/photos/p18.jpg', caption: 'Ánh mắt trong veo làm anh đổ thêm trăm lần nữa ✨' },
+        { src: 'assets/photos/p19.jpg', caption: 'Chu mỏ đòi quà Giáng Sinh đây nè 😘🎁' },
+        { src: 'assets/photos/p20.jpg', caption: 'Lên đồ đỏ đúng vibe Noel, cho em 100 điểm 👍❤️' },
+        { src: 'assets/photos/p21.jpg', caption: 'Đeo kính mặc áo đỏ xinh hết phần thiên hạ luôn 😍✨' },
+        { src: 'assets/photos/p22.jpg', caption: 'Đi ăn chung mà cứ nhây nhây thế này thì ai chịu nổi 😜💖' }
+      ];
+
+      // Build 3D target coordinates for all 22 Polaroids across 3 scenes
+      const photoNodes = PHOTO_LIST.map((item, idx) => {
+        const img = new Image();
+        img.src = item.src;
+
+        // 1) Pink Crystal Tree spiral (22 evenly distributed golden-angle helix points)
+        const u = (idx + 0.5) / PHOTO_LIST.length; // 0..1
+        const treeAngle = idx * 2.39996; // Golden angle = zero clumping!
+        const treeRadius = 46 + Math.pow(u, 0.88) * 144;
+        const treeY = -142 + u * 292;
+
+        // 2) Double tilted Saturn halo around beating 3D Pink Heart
+        const ringAngle = (idx / PHOTO_LIST.length) * Math.PI * 2;
+        const isUpperHalo = idx % 2 === 0;
+        const haloR = isUpperHalo ? 196 : 226;
+        const hrx = Math.cos(ringAngle) * haloR;
+        const hrz = Math.sin(ringAngle) * haloR;
+        const hry = (isUpperHalo ? -26 : 26) + Math.sin(ringAngle * 2) * 32;
+
+        // 3) 2-Tier 3D Carousel Album Ring (11 upper + 11 lower, staggered cleanly)
+        const tier = idx % 2;
+        const tierIdx = Math.floor(idx / 2);
+        const tierAngle = (tierIdx / 11) * Math.PI * 2 + (tier === 1 ? Math.PI / 11 : 0);
+        const albumR = 238;
+        const arx = Math.cos(tierAngle) * albumR;
+        const arz = Math.sin(tierAngle) * albumR;
+        const ary = tier === 0 ? -58 : 58;
+
+        return {
+          idx,
+          img,
+          caption: item.caption,
+          src: item.src,
+          x: (Math.random() - 0.5) * 650,
+          y: (Math.random() - 0.5) * 650,
+          z: (Math.random() - 0.5) * 650,
+          tx: Math.cos(treeAngle) * treeRadius,
+          ty: treeY,
+          tz: Math.sin(treeAngle) * treeRadius,
+          hx: hrx,
+          hy: hry,
+          hz: hrz,
+          ax: arx,
+          ay: ary,
+          az: arz,
+          bobPhase: Math.random() * Math.PI * 2,
+          hitBox: null
+        };
+      });
+
+      // --- Cute Floating Messages & Toast ---
+      const CUTE_QUOTES = [
+        '🌸 Nguyễn Ngọc Thy Anh xinh nhất hệ mặt trời!',
+        '🎀 Công chúa màu hồng của riêng anh!',
+        '💖 Thương em nhiều hơn cả tuyết mùa đông!',
+        '✨ Chúc em bé một mùa Noel thật ngọt ngào!',
+        '👑 10 điểm dễ thương, không có nhưng!',
+        '💌 Mãi bên anh qua thật nhiều mùa Giáng Sinh nha!'
+      ];
+      let toastTimer = null;
+      const loveToast = document.getElementById('love-toast');
+      function showToast(msg) {
+        loveToast.textContent = msg;
+        loveToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => loveToast.classList.remove('show'), 2500);
+      }
+
+      // --- Floating Lyrics ("Chẳng Giống Giáng Sinh" + Personal Lines) ---
+      const LYRICS = [
+        '♪ Vào đêm Giáng Sinh... vương vấn nơi mưa hôn thật mềm 🌸',
+        '♪ Say ngất theo nốt nhạc em thả trôi êm 🎶✨',
+        '♪ Nếu thiếu em cạnh bên, Giáng Sinh chẳng giống Giáng Sinh...',
+        '♪ Có em rồi, cả mùa đông này đều hóa thành màu hồng 🎀💖',
+        '♪ Chạm vào từng tấm ảnh trên cây thông hồng để ngắm kỷ niệm nha 📸',
+        '♪ Merry Christmas, công chúa nhỏ Nguyễn Ngọc Thy Anh 👑❤️'
+      ];
+      let lyricIdx = 0;
+      const lyricBox = document.getElementById('lyric-box');
+      setInterval(() => {
+        lyricBox.classList.add('fade');
+        setTimeout(() => {
+          lyricIdx = (lyricIdx + 1) % LYRICS.length;
+          lyricBox.textContent = LYRICS[lyricIdx];
+          lyricBox.classList.remove('fade');
+        }, 550);
+      }, 4600);
+
+      // --- Audio Player (Chẳng Giống Giáng Sinh) ---
+      let musicPlaying = false;
+      const vinylBtn = document.getElementById('vinyl-btn');
+      const vinylDisc = document.getElementById('vinyl-disc');
+      function updateVinylUI() {
+        vinylBtn.classList.toggle('playing', musicPlaying);
+        vinylDisc.classList.toggle('playing', musicPlaying);
+      }
+      async function playMusic() {
+        musicPlaying = true;
+        updateVinylUI();
+        try {
+          bgm.volume = 0.88;
+          await bgm.play();
+        } catch (err) {}
+      }
+      vinylBtn.addEventListener('click', () => {
+        if (musicPlaying) {
+          musicPlaying = false;
+          bgm.pause();
+        } else {
+          playMusic();
+        }
+        updateVinylUI();
+      });
+
+      // --- 3D Pink Crystal Tree + Heart Crown <-> Giant Crystal Heart <-> Sakura Galaxy ---
+      const PARTICLE_COUNT = 1520;
+      const particles = [];
+
+      function sampleHeart3D() {
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.pow(Math.random(), 0.45);
+        const hx = 16 * Math.pow(Math.sin(t), 3) / 17;
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 17;
+        const hz = (Math.random() - 0.5) * 0.58 * (1 - r * 0.45);
+        return { x: hx * r, y: hy * r, z: hz };
+      }
+
+      // Couture Sakura-Pink, Pearl-White & Champagne Rose-Gold Palettes!
+      const PALETTE_PINK_TREE = [
+        '#ffb3d9', '#ff8cc6', '#ff63b1', '#ffd6eb', '#ff479e', // Sakura & Bubblegum Pink foliage
+        '#fff5fa', '#ffe8f4', '#ffffff',                       // Snow-dusted pearl frosting
+        '#ffe0a3', '#ffc8e4', '#e8a8ff'                        // Champagne gold & lilac crystal glints
+      ];
+
+      const PALETTE_HEART = [
+        '#ff3d96', '#ff6eb4', '#ff9fd0', '#ffd4ea', '#ffe2ad', '#ffffff'
+      ];
+
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        let tx, ty, tz, colorTree;
+        const isTopperHeart = i < 180;
+        const isDoubleRibbon = !isTopperHeart && i < 470;
+        const isCrystalStar = !isTopperHeart && !isDoubleRibbon && (i % 24 === 0);
+        const isMiniHeart = !isTopperHeart && !isDoubleRibbon && !isCrystalStar && (i % 19 === 0);
+
+        if (isTopperHeart) {
+          // Luminous Spinning 3D Crystal Heart Crown on top of Pink Tree
+          const h = sampleHeart3D();
+          tx = h.x * 38;
+          ty = -208 + h.y * 36;
+          tz = h.z * 32;
+          colorTree = i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#ff479e' : '#ffe0a6');
+        } else if (isDoubleRibbon) {
+          // Twin swirling Champagne-Gold & Pearl-Pink Crystal Ribbons
+          const strand = i % 2;
+          const u = (i - 180) / 290;
+          const turns = 6.2;
+          const angle = u * Math.PI * 2 * turns + strand * Math.PI;
+          const radius = 12 + Math.pow(u, 0.9) * 158;
+          tx = Math.cos(angle) * radius;
+          tz = Math.sin(angle) * radius;
+          ty = -172 + u * 348;
+          colorTree = strand === 0 ? '#ffe4ad' : '#ffffff';
+        } else {
+          // Fluted Couture Sakura-Pink Pine Layers
+          const u = Math.pow(Math.random(), 0.76);
+          const tierScallop = 0.78 + 0.22 * Math.abs(Math.sin(u * Math.PI * 7.5));
+          const maxR = (10 + u * 158) * tierScallop;
+          const r = maxR * Math.sqrt(0.14 + 0.86 * Math.random());
+          const angle = Math.random() * Math.PI * 2;
+          tx = Math.cos(angle) * r;
+          tz = Math.sin(angle) * r;
+          ty = -172 + u * 348;
+
+          if (isMiniHeart) {
+            colorTree = '#ff3b95';
+          } else if (isCrystalStar) {
+            colorTree = '#fff9fc';
+          } else {
+            const roll = Math.random();
+            if (roll < 0.62) colorTree = PALETTE_PINK_TREE[Math.floor(Math.random() * 5)];
+            else if (roll < 0.84) colorTree = PALETTE_PINK_TREE[5 + Math.floor(Math.random() * 3)];
+            else colorTree = PALETTE_PINK_TREE[8 + Math.floor(Math.random() * 3)];
+          }
+        }
+
+        // Giant Beating Crystal Heart target
+        const gh = sampleHeart3D();
+        const hx = gh.x * 144;
+        const hy = gh.y * 138 - 8;
+        const hz = gh.z * 112;
+
+        // Pink Aurora Starry Galaxy target (Album mode)
+        const gAngle = Math.random() * Math.PI * 2;
+        const gRad = 110 + Math.random() * 290;
+        const ax = Math.cos(gAngle) * gRad;
+        const az = Math.sin(gAngle) * gRad;
+        const ay = (Math.random() - 0.5) * 400;
+
+        particles.push({
+          x: (Math.random() - 0.5) * 680,
+          y: (Math.random() - 0.5) * 760,
+          z: (Math.random() - 0.5) * 680,
+          tx, ty, tz,
+          hx, hy, hz,
+          ax, ay, az,
+          colorTree,
+          colorHeart: PALETTE_HEART[i % PALETTE_HEART.length],
+          size: isCrystalStar ? 4.4 : (isMiniHeart ? 4.0 : (isTopperHeart ? 2.6 : 1.55 + Math.random() * 1.95)),
+          shape: isCrystalStar ? 'star' : (isMiniHeart ? 'heart' : 'dot'),
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.042 + Math.random() * 0.032
+        });
+      }
+
+      // Rose-Gold Base Pedestal Particles
+      for (let i = 0; i < 70; i++) {
+        const u = Math.random();
+        const angle = Math.random() * Math.PI * 2;
+        const r = Math.random() * 20;
+        const gh = sampleHeart3D();
+        particles.push({
+          x: 0, y: 260, z: 0,
+          tx: Math.cos(angle) * r,
+          ty: 176 + u * 34,
+          tz: Math.sin(angle) * r,
+          hx: gh.x * 136,
+          hy: gh.y * 136 - 8,
+          hz: gh.z * 102,
+          ax: (Math.random() - 0.5) * 460,
+          ay: 195 + Math.random() * 80,
+          az: (Math.random() - 0.5) * 460,
+          colorTree: i % 2 === 0 ? '#f6c391' : '#ffb8d9',
+          colorHeart: '#ff52a1',
+          size: 2.1,
+          shape: 'dot',
+          phase: Math.random() * 6.28,
+          speed: 0.048
+        });
+      }
+
+      // --- Falling Snowflakes + Sakura Petals + Shooting Stars + Poppable Love Bubbles ---
+      const snow = Array.from({ length: 72 }, () => ({
+        x: Math.random() * 1200,
+        y: Math.random() * 1200,
+        r: 1.0 + Math.random() * 2.2,
+        vy: 0.45 + Math.random() * 0.95,
+        vx: (Math.random() - 0.5) * 0.35,
+        alpha: 0.25 + Math.random() * 0.55
+      }));
+
+      const sakuraPetals = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 1200,
+        y: Math.random() * 1200,
+        size: 5 + Math.random() * 6.5,
+        vy: 0.55 + Math.random() * 0.85,
+        vx: -0.35 - Math.random() * 0.45,
+        rot: Math.random() * Math.PI * 2,
+        rotSpd: (Math.random() - 0.5) * 0.035,
+        sway: Math.random() * Math.PI * 2,
+        color: Math.random() < 0.5 ? '#ffc2e2' : '#ff99cc',
+        alpha: 0.45 + Math.random() * 0.4
+      }));
+
+      const shootingStars = [];
+      function spawnShootingStar() {
+        shootingStars.push({
+          x: Math.random() * W * 0.9 + W * 0.1,
+          y: Math.random() * H * 0.32,
+          vx: -6 - Math.random() * 5,
+          vy: 2.5 + Math.random() * 2.5,
+          len: 55 + Math.random() * 65,
+          life: 1,
+          decay: 0.022 + Math.random() * 0.015
+        });
+      }
+      setInterval(() => {
+        if (Math.random() < 0.65) spawnShootingStar();
+      }, 2600);
+
+      // Poppable Floating Pink Glass Love Bubbles
+      const loveBubbles = Array.from({ length: 5 }, (_, i) => ({
+        x: (0.14 + i * 0.18) * 420,
+        y: 650 + i * 160,
+        r: 17 + Math.random() * 7,
+        vy: 0.38 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        quoteIdx: i % CUTE_QUOTES.length
+      }));
+
+      // Finger Magic Wand Sparkle Trail & Heart Firework Sparks
+      const fxParticles = [];
+      function spawnHeartBurst(px, py, count = 12, big = false) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (big ? 1.8 : 0.9) + Math.random() * (big ? 5.2 : 3.2);
+          fxParticles.push({
+            x: px,
+            y: py,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - (big ? 1.8 : 1.2),
+            size: (big ? 10 : 7.5) + Math.random() * 10,
+            life: 1,
+            decay: 0.013 + Math.random() * 0.014,
+            kind: Math.random() < 0.65 ? 'heart' : 'star',
+            color: PALETTE_HEART[Math.floor(Math.random() * PALETTE_HEART.length)]
+          });
+        }
+      }
+
+      // Heart-Shaped Pink Firework Explosion!
+      function launchPinkHeartFirework(cx, cy) {
+        const count = 44;
+        for (let i = 0; i < count; i++) {
+          const t = (i / count) * Math.PI * 2;
+          const vx = (16 * Math.pow(Math.sin(t), 3)) * 0.22;
+          const vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.22;
+          fxParticles.push({
+            x: cx,
+            y: cy,
+            vx: vx + (Math.random() - 0.5) * 0.35,
+            vy: vy + (Math.random() - 0.5) * 0.35,
+            size: 9 + Math.random() * 7,
+            life: 1.15,
+            decay: 0.012 + Math.random() * 0.008,
+            kind: i % 3 === 0 ? 'star' : 'heart',
+            color: PALETTE_HEART[i % PALETTE_HEART.length]
+          });
+        }
+      }
+
+      // --- Vector Drawing Primitives ---
+      function drawHeart2D(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(0, -s * 0.35, -s, -s * 0.35, -s, s * 0.2);
+        ctx.bezierCurveTo(-s, s * 0.75, 0, s * 1.1, 0, s * 1.35);
+        ctx.bezierCurveTo(0, s * 1.1, s, s * 0.75, s, s * 0.2);
+        ctx.bezierCurveTo(s, -s * 0.35, 0, -s * 0.35, 0, s * 0.35);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Crisp 4-point Diamond Star Flare
+      function drawStarFlare(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        const r = size;
+        const inner = size * 0.22;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : inner;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSakuraPetal(p) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.size * 0.5);
+        ctx.bezierCurveTo(p.size * 0.65, -p.size * 0.4, p.size * 0.55, p.size * 0.55, 0, p.size * 0.7);
+        ctx.bezierCurveTo(-p.size * 0.55, p.size * 0.55, -p.size * 0.65, -p.size * 0.4, 0, -p.size * 0.5);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      // Draw a Pink-Pearl Framed Polaroid Ornament in 3D Space
+      function drawPolaroidOrnament(node, sx, sy, scale, rz, mode) {
+        const baseW = mode === 'ring' ? 72 : (mode === 'heart' ? 42 : 37);
+        const baseH = baseW * 1.24;
+        const w = baseW * scale;
+        const h = baseH * scale;
+        const x = sx - w * 0.5;
+        const y = sy - h * 0.5;
+
+        const depthAlpha = Math.max(0.32, Math.min(1, 1 - (rz - 65) / 440));
+        ctx.save();
+        ctx.globalAlpha = depthAlpha;
+
+        // Rose-gold hanging ribbon string in Tree mode
+        if (mode === 'tree') {
+          ctx.strokeStyle = 'rgba(255, 212, 232, 0.72)';
+          ctx.lineWidth = Math.max(1, 1.15 * scale);
+          ctx.beginPath();
+          ctx.moveTo(sx, y - 9 * scale);
+          ctx.lineTo(sx, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffe3b3';
+          ctx.beginPath();
+          ctx.arc(sx, y - 9 * scale, Math.max(1.5, 2.2 * scale), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Soft rose-pink backlight glow for front cards
+        if (rz < 70) {
+          ctx.shadowColor = 'rgba(255, 110, 186, 0.72)';
+          ctx.shadowBlur = 15 * scale;
+        }
+
+        // Blush-pink pearl card background
+        const cardGrad = ctx.createLinearGradient(x, y, x, y + h);
+        cardGrad.addColorStop(0, '#fffbfd');
+        cardGrad.addColorStop(1, '#ffe4f2');
+        ctx.fillStyle = cardGrad;
+        drawRoundedRect(x, y, w, h, Math.max(3, 5.2 * scale));
+        ctx.fill();
+
+        // Thin rose-gold border
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(255, 175, 216, 0.85)';
+        ctx.lineWidth = Math.max(0.7, 1.0 * scale);
+        ctx.stroke();
+
+        // Image inner crop (smart portrait framing: bias slightly upward so faces stay centered!)
+        const pad = Math.max(2, 3.0 * scale);
+        const bottomPad = Math.max(6, 9.2 * scale);
+        const iw = w - pad * 2;
+        const ih = h - pad - bottomPad;
+        const ix = x + pad;
+        const iy = y + pad;
+
+        if (node.img.complete && node.img.naturalWidth > 0 && iw > 2 && ih > 2) {
+          ctx.save();
+          drawRoundedRect(ix, iy, iw, ih, Math.max(2, 3 * scale));
+          ctx.clip();
+
+          const imgRatio = node.img.naturalWidth / node.img.naturalHeight;
+          const boxRatio = iw / ih;
+          let sw, sh, sxCrop, syCrop;
+          if (imgRatio > boxRatio) {
+            sh = node.img.naturalHeight;
+            sw = sh * boxRatio;
+            sxCrop = (node.img.naturalWidth - sw) * 0.5;
+            syCrop = 0;
+          } else {
+            sw = node.img.naturalWidth;
+            sh = sw / boxRatio;
+            sxCrop = 0;
+            syCrop = (node.img.naturalHeight - sh) * 0.28;
+          }
+          ctx.drawImage(node.img, sxCrop, syCrop, sw, sh, ix, iy, iw, ih);
+          ctx.restore();
+        }
+
+        // Tiny glowing pink heart stamp at Polaroid bottom
+        drawHeart2D(sx, y + h - bottomPad * 0.68, Math.max(4, 5.6 * scale), '#ff469b', depthAlpha * 0.95);
+        ctx.restore();
+
+        node.hitBox = {
+          x: x - 6,
+          y: y - 6,
+          w: w + 12,
+          h: h + 12,
+          rz
+        };
+      }
+
+      // --- Photo Modal Lightbox + Swipe ---
+      const photoModal = document.getElementById('photo-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalCaption = document.getElementById('modal-caption');
+      const modalCounter = document.getElementById('modal-counter');
+      let currentPhotoIdx = 0;
+
+      function openPhotoModal(idx) {
+        currentPhotoIdx = (idx + PHOTO_LIST.length) % PHOTO_LIST.length;
+        const item = PHOTO_LIST[currentPhotoIdx];
+        modalImg.src = item.src;
+        modalCaption.textContent = item.caption;
+        modalCounter.textContent = `${currentPhotoIdx + 1} / ${PHOTO_LIST.length}`;
+        photoModal.classList.add('open');
+        spawnHeartBurst(W * 0.5, H * 0.5, 18);
+      }
+
+      document.getElementById('prev-photo').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPhotoModal(currentPhotoIdx - 1);
+      });
+      document.getElementById('next-photo').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPhotoModal(currentPhotoIdx + 1);
+      });
+      document.getElementById('like-photo').addEventListener('click', (e) => {
+        e.stopPropagation();
+        launchPinkHeartFirework(W * 0.5, H * 0.45);
+        showToast('💖 Đã thả ngàn trái tim cho Thy Anh!');
+      });
+      document.getElementById('close-photo').addEventListener('click', () => {
+        photoModal.classList.remove('open');
+      });
+      photoModal.addEventListener('click', (e) => {
+        if (e.target === photoModal) photoModal.classList.remove('open');
+      });
+
+      let modalTouchX = null;
+      const polaroidCard = document.getElementById('polaroid-card');
+      polaroidCard.addEventListener('pointerdown', (e) => { modalTouchX = e.clientX; });
+      polaroidCard.addEventListener('pointerup', (e) => {
+        if (modalTouchX === null) return;
+        const delta = e.clientX - modalTouchX;
+        modalTouchX = null;
+        if (Math.abs(delta) > 42) {
+          openPhotoModal(delta < 0 ? currentPhotoIdx + 1 : currentPhotoIdx - 1);
+        }
+      });
+
+      // Clicking any of the 3 couple photos in the love letter opens them!
+      document.querySelectorAll('.fan-photo').forEach((el) => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.getAttribute('data-open-idx'), 10);
+          letterModal.classList.remove('open');
+          openPhotoModal(idx);
+        });
+      });
+
+      // --- Pointer Drag Rotation, Magic Stardust Trail, Bubble Pop & Tap Photo ---
+      let currentMode = 'tree'; // 'tree' | 'heart' | 'ring'
+      let rotY = 0;
+      let rotVel = 0.006;
+      let dragging = false;
+      let lastX = 0, downY = 0, movedDist = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        downY = e.clientY;
+        movedDist = 0;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        movedDist += Math.abs(dx) + Math.abs(e.clientY - downY) * 0.2;
+        lastX = e.clientX;
+        rotVel = dx * 0.006;
+        rotY += rotVel;
+
+        // Silky pink wand stardust trail
+        fxParticles.push({
+          x: e.clientX + (Math.random() - 0.5) * 8,
+          y: e.clientY + (Math.random() - 0.5) * 8,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -0.6 - Math.random() * 1.3,
+          size: 6 + Math.random() * 7,
+          life: 0.95,
+          decay: 0.028,
+          kind: Math.random() < 0.5 ? 'star' : 'heart',
+          color: PALETTE_HEART[Math.floor(Math.random() * PALETTE_HEART.length)]
+        });
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+
+        if (movedDist < 14) {
+          const px = e.clientX;
+          const py = e.clientY;
+
+          // 1) Check poppable floating pink glass bubbles first!
+          for (let i = 0; i < loveBubbles.length; i++) {
+            const b = loveBubbles[i];
+            const dist = Math.hypot(px - b.x, py - b.y);
+            if (dist <= b.r + 14) {
+              spawnHeartBurst(b.x, b.y, 18, true);
+              showToast(CUTE_QUOTES[b.quoteIdx]);
+              b.y = H + 60 + Math.random() * 120;
+              b.x = 40 + Math.random() * (W - 80);
+              b.quoteIdx = (b.quoteIdx + 1) % CUTE_QUOTES.length;
+              return;
+            }
+          }
+
+          // 2) Check 3D Polaroid ornaments
+          let bestHit = null;
+          for (let i = 0; i < photoNodes.length; i++) {
+            const hb = photoNodes[i].hitBox;
+            if (!hb) continue;
+            if (px >= hb.x && px <= hb.x + hb.w && py >= hb.y && py <= hb.y + hb.h) {
+              if (!bestHit || hb.rz < bestHit.hb.rz) {
+                bestHit = { idx: photoNodes[i].idx, hb };
+              }
+            }
+          }
+          if (bestHit) {
+            openPhotoModal(bestHit.idx);
+          } else {
+            spawnHeartBurst(px, py, 14);
+          }
+        }
+      });
+
+      // --- UI Controls ---
+      const gate = document.getElementById('intro-gate');
+      const topWrap = document.getElementById('top-wrap');
+      const bottomWrap = document.getElementById('bottom-wrap');
+      const modeBtns = document.querySelectorAll('[data-mode]');
+      const letterModal = document.getElementById('letter-modal');
+
+      function setMode(mode) {
+        currentMode = mode;
+        modeBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-mode') === mode));
+      }
+
+      function unlockExperience() {
+        gate.classList.add('hidden');
+        topWrap.classList.add('show');
+        bottomWrap.classList.add('show');
+        playMusic();
+        launchPinkHeartFirework(W * 0.5, H * 0.44);
+        setTimeout(() => spawnShootingStar(), 450);
+      }
+
+      document.getElementById('open-btn').addEventListener('click', unlockExperience);
+      document.getElementById('cover-trigger').addEventListener('click', unlockExperience);
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setMode(btn.getAttribute('data-mode'));
+          spawnHeartBurst(W * 0.5, H * 0.5, 22, true);
+        });
+      });
+
+      document.getElementById('wish-btn').addEventListener('click', () => {
+        launchPinkHeartFirework(W * (0.28 + Math.random() * 0.44), H * (0.26 + Math.random() * 0.25));
+        setTimeout(() => {
+          launchPinkHeartFirework(W * (0.28 + Math.random() * 0.44), H * (0.26 + Math.random() * 0.28));
+        }, 260);
+        spawnShootingStar();
+        const msg = CUTE_QUOTES[Math.floor(Math.random() * CUTE_QUOTES.length)];
+        showToast(msg);
+      });
+
+      document.getElementById('letter-btn').addEventListener('click', () => {
+        letterModal.classList.add('open');
+        spawnHeartBurst(W * 0.5, H * 0.5, 18);
+      });
+
+      document.getElementById('close-letter').addEventListener('click', () => {
+        letterModal.classList.remove('open');
+        launchPinkHeartFirework(W * 0.5, H * 0.46);
+      });
+
+      letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) letterModal.classList.remove('open');
+      });
+
+      // --- AUTO-CINEMATIC TIKTOK DIRECTOR MODE (28s Choreographed Showcase) ---
+      let cinemaTimers = [];
+      let isCinemaRunning = false;
+      let autoWandActive = false;
+      let autoWandStart = 0;
+
+      function clearCinemaTimers() {
+        cinemaTimers.forEach((id) => clearTimeout(id));
+        cinemaTimers = [];
+        autoWandActive = false;
+      }
+
+      function stopTikTokDirector() {
+        clearCinemaTimers();
+        isCinemaRunning = false;
+        document.body.classList.remove('cinema-mode');
+      }
+
+      function scheduleCue(ms, fn) {
+        cinemaTimers.push(setTimeout(() => {
+          if (isCinemaRunning) fn();
+        }, ms));
+      }
+
+      function startTikTokDirector() {
+        clearCinemaTimers();
+        isCinemaRunning = true;
+        document.body.classList.add('cinema-mode');
+        photoModal.classList.remove('open');
+        letterModal.classList.remove('open');
+
+        // Start cleanly from 0:00 of Chẳng Giống Giáng Sinh & burst particles inward
+        try { bgm.currentTime = 0; } catch (e) {}
+        setMode('tree');
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].x = (Math.random() - 0.5) * 700;
+          particles[i].y = (Math.random() - 0.5) * 780;
+          particles[i].z = (Math.random() - 0.5) * 700;
+        }
+        rotVel = 0.024;
+        unlockExperience();
+
+        // 01.6s: Activate graceful virtual pink stardust wand swirling around Pink Tree
+        scheduleCue(1600, () => {
+          autoWandActive = true;
+          autoWandStart = time;
+          spawnShootingStar();
+        });
+
+        // 04.6s: Celebratory Pink Heart Firework behind the tree
+        scheduleCue(4600, () => {
+          autoWandActive = false;
+          launchPinkHeartFirework(W * 0.5, H * 0.34);
+        });
+
+        // 06.8s: Spotlight couple photo (p20 - red Christmas vibe!) in Polaroid Lightbox
+        scheduleCue(6800, () => {
+          openPhotoModal(19);
+        });
+        scheduleCue(7800, () => {
+          launchPinkHeartFirework(W * 0.5, H * 0.42);
+        });
+
+        // 09.8s: Close photo & morph entire Pink Tree into Giant Beating 3D Crystal Heart!
+        scheduleCue(9800, () => {
+          photoModal.classList.remove('open');
+          setMode('heart');
+          rotVel = 0.022;
+          spawnHeartBurst(W * 0.5, H * 0.5, 28, true);
+        });
+
+        // 11.8s & 13.6s: Twin Pink Heart Fireworks + Shooting Star + Cute Quote Toast
+        scheduleCue(11800, () => {
+          launchPinkHeartFirework(W * 0.32, H * 0.33);
+          spawnShootingStar();
+          showToast('🎀 Công chúa màu hồng của riêng anh!');
+        });
+        scheduleCue(13600, () => {
+          launchPinkHeartFirework(W * 0.68, H * 0.35);
+        });
+
+        // 15.8s: Morph into 2-Tier 3D Album of all 22 Photos!
+        scheduleCue(15800, () => {
+          setMode('ring');
+          rotVel = 0.018;
+          spawnHeartBurst(W * 0.5, H * 0.5, 22, true);
+        });
+
+        // 18.6s: Spotlight sweet couple selfie (p16) briefly
+        scheduleCue(18600, () => {
+          openPhotoModal(15);
+        });
+
+        // 21.4s: Close photo, morph background to glowing Pink Tree & open Luxury Love Letter!
+        scheduleCue(21400, () => {
+          photoModal.classList.remove('open');
+          setMode('tree');
+          setTimeout(() => {
+            if (!isCinemaRunning) return;
+            letterModal.classList.add('open');
+            launchPinkHeartFirework(W * 0.5, H * 0.3);
+          }, 550);
+        });
+
+        // 24.5s & 26.8s: Finale Pink Heart Fireworks framing the Love Letter
+        scheduleCue(24500, () => {
+          launchPinkHeartFirework(W * 0.25, H * 0.24);
+          spawnShootingStar();
+        });
+        scheduleCue(26800, () => {
+          launchPinkHeartFirework(W * 0.75, H * 0.24);
+        });
+
+        // 29.5s: Show finished — quietly restore UI controls
+        scheduleCue(29500, () => {
+          isCinemaRunning = false;
+          document.body.classList.remove('cinema-mode');
+        });
+      }
+
+      document.getElementById('cinema-btn').addEventListener('click', startTikTokDirector);
+
+      // Double-tap anywhere while Auto-Director is running to exit early & restore controls
+      let lastTapTs = 0;
+      window.addEventListener('pointerdown', () => {
+        if (!isCinemaRunning) return;
+        const now = Date.now();
+        if (now - lastTapTs < 360) {
+          stopTikTokDirector();
+          showToast('✨ Đã tắt chế độ tự diễn');
+        }
+        lastTapTs = now;
+      });
+
+      // --- Master 60fps 3D Render Loop ---
+      let time = 0;
+      const renderQueue = [];
+
+      function render() {
+        time += 0.02;
+        ctx.clearRect(0, 0, W, H);
+
+        const cx = W * 0.5;
+        const cy = H * 0.52;
+        const sceneScale = Math.min(W, H) / 475;
+
+        // Ambient Sakura-Rose Core Glow
+        const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 265 * sceneScale);
+        if (currentMode === 'heart') {
+          glow.addColorStop(0, 'rgba(255, 76, 162, 0.34)');
+          glow.addColorStop(0.55, 'rgba(255, 150, 210, 0.14)');
+          glow.addColorStop(1, 'rgba(255, 76, 162, 0)');
+        } else if (currentMode === 'ring') {
+          glow.addColorStop(0, 'rgba(255, 148, 212, 0.26)');
+          glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        } else {
+          glow.addColorStop(0, 'rgba(255, 128, 198, 0.26)');
+          glow.addColorStop(0.5, 'rgba(255, 195, 228, 0.11)');
+          glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        }
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Shooting Stars streaking across the Pink Night Sky
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= st.decay;
+          if (st.life <= 0) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          const tailGrad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+          tailGrad.addColorStop(0, `rgba(255, 245, 252, ${st.life})`);
+          tailGrad.addColorStop(0.4, `rgba(255, 165, 216, ${st.life * 0.7})`);
+          tailGrad.addColorStop(1, 'rgba(255, 165, 216, 0)');
+          ctx.strokeStyle = tailGrad;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+          ctx.stroke();
+          drawStarFlare(st.x, st.y, 6, '#fff5fa', st.life);
+          ctx.restore();
+        }
+
+        // Snowflakes
+        ctx.fillStyle = '#fff5fa';
+        for (let i = 0; i < snow.length; i++) {
+          const s = snow[i];
+          s.y += s.vy;
+          s.x += s.vx + Math.sin(time + i) * 0.16;
+          if (s.y > H + 10) { s.y = -10; s.x = Math.random() * W; }
+          if (s.x > W + 10) s.x = -10;
+          if (s.x < -10) s.x = W + 10;
+
+          ctx.globalAlpha = s.alpha;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Drifting Sakura Petals
+        for (let i = 0; i < sakuraPetals.length; i++) {
+          const p = sakuraPetals[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(time * 0.9 + p.sway) * 0.45;
+          p.rot += p.rotSpd;
+          if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+          if (p.x < -20) p.x = W + 20;
+          drawSakuraPetal(p);
+        }
+
+        // Smooth Auto-Spin Damping
+        const targetSpin = currentMode === 'ring' ? 0.0042 : 0.006;
+        if (!dragging) {
+          rotVel += (targetSpin - rotVel) * 0.04;
+          rotY += rotVel;
+        }
+
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const heartbeat = currentMode === 'heart' ? (1 + 0.065 * Math.sin(time * 3.3)) : 1;
+        const fov = 545;
+
+        // Magic Pink Crystal Ice-Floor Ripple Rings under Tree
+        if (currentMode === 'tree') {
+          ctx.save();
+          ctx.translate(cx, cy + 206 * sceneScale * 0.72);
+          ctx.scale(1, 0.25);
+
+          const floorGrad = ctx.createRadialGradient(0, 0, 12, 0, 0, 190 * sceneScale);
+          floorGrad.addColorStop(0, 'rgba(255, 132, 200, 0.42)');
+          floorGrad.addColorStop(0.55, 'rgba(255, 198, 232, 0.16)');
+          floorGrad.addColorStop(1, 'rgba(255, 132, 200, 0)');
+          ctx.fillStyle = floorGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, 190 * sceneScale, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Pulsing rose-gold magic circle
+          const pulseR = (105 + 14 * Math.sin(time * 1.4)) * sceneScale;
+          ctx.strokeStyle = 'rgba(255, 212, 238, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, pulseR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 224, 178, 0.28)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, pulseR * 1.38, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        renderQueue.length = 0;
+
+        // 1) Project 1,590 Pink Crystal Particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          let targetX, targetY, targetZ;
+          if (currentMode === 'heart') {
+            targetX = p.hx * heartbeat;
+            targetY = p.hy * heartbeat;
+            targetZ = p.hz * heartbeat;
+          } else if (currentMode === 'ring') {
+            targetX = p.ax;
+            targetY = p.ay;
+            targetZ = p.az;
+          } else {
+            targetX = p.tx;
+            targetY = p.ty;
+            targetZ = p.tz;
+          }
+
+          p.x += (targetX - p.x) * p.speed;
+          p.y += (targetY - p.y) * p.speed;
+          p.z += (targetZ - p.z) * p.speed;
+
+          const rx = p.x * cosY - p.z * sinY;
+          const rz = p.x * sinY + p.z * cosY;
+          const perspective = fov / (fov + rz + 275);
+
+          renderQueue.push({
+            kind: 0,
+            obj: p,
+            sx: cx + rx * perspective * sceneScale,
+            sy: cy + p.y * perspective * sceneScale,
+            rz,
+            scale: perspective * sceneScale
+          });
+        }
+
+        // 2) Project All 22 Polaroid Photo Ornaments
+        for (let i = 0; i < photoNodes.length; i++) {
+          const node = photoNodes[i];
+          const bob = Math.sin(time * 1.65 + node.bobPhase) * 4.5;
+          let targetX, targetY, targetZ;
+          if (currentMode === 'heart') {
+            targetX = node.hx;
+            targetY = node.hy + bob;
+            targetZ = node.hz;
+          } else if (currentMode === 'ring') {
+            targetX = node.ax;
+            targetY = node.ay + bob * 1.25;
+            targetZ = node.az;
+          } else {
+            targetX = node.tx;
+            targetY = node.ty + bob;
+            targetZ = node.tz;
+          }
+
+          node.x += (targetX - node.x) * 0.055;
+          node.y += (targetY - node.y) * 0.055;
+          node.z += (targetZ - node.z) * 0.055;
+
+          const rx = node.x * cosY - node.z * sinY;
+          const rz = node.x * sinY + node.z * cosY;
+          const perspective = fov / (fov + rz + 275);
+
+          renderQueue.push({
+            kind: 1,
+            obj: node,
+            sx: cx + rx * perspective * sceneScale,
+            sy: cy + node.y * perspective * sceneScale,
+            rz,
+            scale: perspective * sceneScale
+          });
+        }
+
+        // Depth sort back-to-front
+        renderQueue.sort((a, b) => b.rz - a.rz);
+
+        // Render Depth-Sorted Scene
+        for (let i = 0; i < renderQueue.length; i++) {
+          const item = renderQueue[i];
+          if (item.kind === 0) {
+            const p = item.obj;
+            const twinkle = 0.58 + 0.42 * Math.sin(time * 2.8 + p.phase);
+            const col = currentMode === 'tree' ? p.colorTree : p.colorHeart;
+            const sz = p.size * item.scale * (0.86 + 0.28 * twinkle);
+
+            if (p.shape === 'star') {
+              drawStarFlare(item.sx, item.sy, sz * 1.75, col, Math.min(1, twinkle + 0.18));
+            } else if (p.shape === 'heart') {
+              drawHeart2D(item.sx, item.sy - sz * 0.5, sz * 2.45, col, Math.min(1, twinkle + 0.15));
+            } else {
+              ctx.globalAlpha = twinkle;
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.arc(item.sx, item.sy, Math.max(0.85, sz), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else {
+            ctx.globalAlpha = 1;
+            drawPolaroidOrnament(item.obj, item.sx, item.sy, item.scale, item.rz, currentMode);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // Luminous Crown Bloom on Top of Pink Tree
+        if (currentMode === 'tree') {
+          const crownY = cy - 208 * (fov / (fov + 275)) * sceneScale;
+          const crownGlow = ctx.createRadialGradient(cx, crownY, 2, cx, crownY, 58 * sceneScale);
+          crownGlow.addColorStop(0, 'rgba(255, 224, 244, 0.72)');
+          crownGlow.addColorStop(0.4, 'rgba(255, 92, 174, 0.42)');
+          crownGlow.addColorStop(1, 'rgba(255, 60, 150, 0)');
+          ctx.fillStyle = crownGlow;
+          ctx.beginPath();
+          ctx.arc(cx, crownY, 58 * sceneScale, 0, Math.PI * 2);
+          ctx.fill();
+          drawStarFlare(cx, crownY - 2, (16 + 4 * Math.sin(time * 3.5)) * sceneScale, '#fff8fc', 0.78);
+        }
+
+        // Poppable Floating Pink Glass Love Bubbles (stay near edges so center tree stays clean)
+        for (let i = 0; i < loveBubbles.length; i++) {
+          const b = loveBubbles[i];
+          b.y -= b.vy;
+          b.x += Math.sin(time * 1.1 + b.phase) * 0.35;
+          if (b.y < -40) {
+            b.y = H + 40 + Math.random() * 80;
+            const leftSide = Math.random() < 0.5;
+            b.x = leftSide ? (26 + Math.random() * Math.max(40, W * 0.22)) : (W - 26 - Math.random() * Math.max(40, W * 0.22));
+          }
+          if (b.x > W - 20) b.x = W - 28;
+          if (b.x < 20) b.x = 28;
+
+          ctx.save();
+          const bGrad = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 2, b.x, b.y, b.r);
+          bGrad.addColorStop(0, 'rgba(255, 245, 252, 0.65)');
+          bGrad.addColorStop(0.5, 'rgba(255, 138, 202, 0.24)');
+          bGrad.addColorStop(1, 'rgba(255, 92, 172, 0.48)');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 224, 242, 0.62)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          drawHeart2D(b.x, b.y - b.r * 0.14, b.r * 0.8, '#ff5ca8', 0.88);
+          ctx.restore();
+        }
+
+        // Virtual Auto-Director Magic Wand Spiral (during TikTok Cinema Mode)
+        if (autoWandActive) {
+          const wt = (time - autoWandStart) * 2.4;
+          const wx = cx + Math.sin(wt * 1.4) * (140 * sceneScale);
+          const wy = cy + Math.cos(wt * 0.9) * (135 * sceneScale);
+          fxParticles.push({
+            x: wx + (Math.random() - 0.5) * 6,
+            y: wy + (Math.random() - 0.5) * 6,
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: -0.7 - Math.random() * 1.1,
+            size: 7 + Math.random() * 7,
+            life: 1,
+            decay: 0.025,
+            kind: Math.random() < 0.5 ? 'star' : 'heart',
+            color: PALETTE_HEART[Math.floor(Math.random() * PALETTE_HEART.length)]
+          });
+        }
+
+        // Magic Wand Sparkles & Pink Heart Fireworks
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const f = fxParticles[i];
+          f.x += f.vx;
+          f.y += f.vy;
+          f.vx *= 0.985;
+          f.vy = f.vy * 0.985 + 0.015;
+          f.life -= f.decay;
+          if (f.life <= 0) {
+            fxParticles.splice(i, 1);
+          } else if (f.kind === 'star') {
+            drawStarFlare(f.x, f.y, f.size * 0.65, f.color, f.life);
+          } else {
+            drawHeart2D(f.x, f.y, f.size, f.color, f.life);
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
